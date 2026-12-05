@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">The native trees around Norman, Arkansas</title>
+<desc id="desc">An illustrated Ouachita landscape with layered ridges, pine trees, and broad hardwood canopies.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9e1cc"/><stop offset="1" stop-color="#f5efe0"/></linearGradient>
+  <g id="pine"><path d="M-7 0H7V-205H-7Z" fill="#343e33"/><path d="M0-340-63-220H-40L-95-135H-62L-120-45H120L62-135H95L40-220H63Z" fill="currentColor"/></g>
+  <g id="oak"><path d="M-10 0H10L7-200H-7Z" fill="#343e33"/><path d="m0-100-58-65m58 35 65-65" fill="none" stroke="#343e33" stroke-width="12"/><path d="M-100-145C-155-165-139-220-102-230-115-290-40-310-9-275 36-330 105-290 101-248 163-245 166-172 116-153 70-118-65-116-100-145Z" fill="currentColor"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+<circle cx="1290" cy="200" r="79" fill="#c49652" opacity=".65"/>
+<path d="M0 470 260 315 550 465 845 290 1130 443 1410 330 1600 400V900H0Z" fill="#b0b6a0"/>
+<path d="M0 565 300 465 580 560 935 405 1250 550 1600 440V900H0Z" fill="#7f927c"/>
+<path d="M0 675 330 560 690 695 1040 560 1300 625 1600 560V900H0Z" fill="#536e5d"/>
+<g color="#354e40"><use href="#pine" transform="translate(100 790) scale(1.25)"/><use href="#pine" transform="translate(280 815) scale(.95)"/><use href="#oak" transform="translate(1420 810) scale(1.25)"/><use href="#oak" transform="translate(1190 830) scale(.85)"/></g>
+<path d="M0 795Q330 730 680 805T1600 780V900H0Z" fill="#293f34"/>
+<g fill="#293f34"><text x="80" y="108" font-family="monospace" font-size="22" letter-spacing="5">NORMAN, ARKANSAS · THE OUACHITAS</text><text x="80" y="205" font-family="Georgia,serif" font-size="74">The trees that belong here</text><text x="84" y="260" font-family="Georgia,serif" font-size="28">From the dry ridges to the creek bottoms.</text></g>
+</svg>

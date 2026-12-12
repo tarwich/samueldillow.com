@@ -1,0 +1,508 @@
+{
+  "updated": "December 11, 2026",
+  "groups": [
+    {
+      "name": "Must Have",
+      "id": "must-have",
+      "projects": [
+        {
+          "title": "Leaf blower",
+          "budget": 360,
+          "optional": 0,
+          "summary": "An EGO blower rated at least 750 CFM, using the battery and charger we already have.",
+          "notes": "The $360 allowance covers a tool-only EGO LB7650 765-CFM blower. A $279 price reference comes to about $353 with the same tax/fee cushion and contingency, rounded up to $360. No new battery or charger is budgeted. Confirm the existing battery is an EGO 56V ARC Lithium model before buying; runtime depends on its capacity.",
+          "range": null,
+          "work": "Buy the blower only and reuse our battery and charger; no installation needed.",
+          "id": "leaf-blower",
+          "workMode": "none"
+        },
+        {
+          "title": "More shelving",
+          "budget": 230,
+          "optional": 0,
+          "summary": "Two shelving kits for upstairs, at about $90 each.",
+          "notes": "Two kits at about $90 each = $180 before tax. With the same tax/fee cushion and contingency, that rounds to a $230 reserve. No separate assembly supplies or paid assembly are budgeted.",
+          "range": null,
+          "work": "Buy and assemble the kits ourselves.",
+          "id": "shelving",
+          "workMode": "diy"
+        },
+        {
+          "title": "More kitchen cabinets",
+          "budget": 2500,
+          "optional": 0,
+          "summary": "About eight feet of upper cabinets hanging from the ceiling over the existing kitchen island. The island and its countertop stay.",
+          "notes": "The $2,500 allowance includes $657 for stock cabinet boxes, $250 for finished backs and trim, $350 for mounting materials, $600 for carpenter help and $100 for delivery and supplies, before buffers. That $600 was for assessment and help, not a complete installation quote. The allowance needs updating once a carpenter quotes the support work, installation and finishing. Stock cabinet examples are pricing references; the carpenter needs to confirm their suitability for ceiling mounting.",
+          "range": null,
+          "work": "Hire a carpenter for the support assessment, mounting design and full installation. A complete labor quote is still needed.",
+          "id": "kitchen-cabinets",
+          "workMode": "hired"
+        },
+        {
+          "title": "Fix kitchen sink",
+          "budget": 300,
+          "optional": 0,
+          "summary": "Replace the leaking connector on the cold-water supply line.",
+          "notes": "Allow $25 for the connector or hose and $200 for a plumber’s service call and labor, before buffers. A damaged valve, faucet or concealed pipe would add to the cost.",
+          "range": "$180–$450",
+          "work": "Hire a plumber; the allowance includes a service call and labor.",
+          "id": "kitchen-sink",
+          "workMode": "hired"
+        },
+        {
+          "title": "Install ceiling light in kitchen",
+          "budget": 400,
+          "optional": 0,
+          "summary": "Add a flush-mount LED light and run wiring to it.",
+          "notes": "Allow $60 for the fixture, $179 for a shared 250-foot roll of indoor wire, $40 for boxes and connectors, and $30 for patching and supplies, before buffers. The full wire roll is counted here once; the living-room light shares it. The wall control is included in the Lutron project. Panel work and hired electrical labor are excluded.",
+          "range": "$300–$600",
+          "work": "I’m running the wiring and installing the fixture myself.",
+          "id": "kitchen-light",
+          "workMode": "diy"
+        }
+      ]
+    },
+    {
+      "name": "Should Have",
+      "id": "should-have",
+      "projects": [
+        {
+          "title": "Refrigerator",
+          "budget": 2300,
+          "optional": 0,
+          "summary": "A larger refrigerator with an ice maker.",
+          "notes": "Allow $1,500 for the refrigerator and ice maker, $150 for delivery and haul-away, and $200 for a straightforward water hookup, before buffers. The working budget assumes a roughly 28–30-inch-wide top-freezer model. Check that the chosen model actually adds capacity and fits the opening, door swing and delivery route. Cabinet changes are excluded.",
+          "range": "$1,700–$3,300",
+          "work": "Delivery and a straightforward water hookup are allowed for; arrange installation and confirm the price.",
+          "id": "refrigerator",
+          "workMode": "hired"
+        },
+        {
+          "title": "Ian's door",
+          "budget": 380,
+          "optional": 0,
+          "summary": "Buy and install a replacement door.",
+          "notes": "The original $300 purchase-and-install allowance becomes a $380 reserve with buffers. Check dimensions, swing, hardware and trim before ordering.",
+          "range": "$330–$450",
+          "work": "Installation is needed; confirm who will do it and whether the allowance covers their labor.",
+          "id": "ians-door",
+          "workMode": "pending"
+        },
+        {
+          "title": "Real oven",
+          "budget": 1850,
+          "optional": 0,
+          "summary": "Replace the oven and cooktop with one combined induction range.",
+          "notes": "Allow $1,250 for a standard 30-inch range, $50 for a cord and $150 for delivery and haul-away. The $1,450 base comes to about $1,835 with buffers, rounded to $1,850. No paid electrical hookup is included. The existing opening and circuit need to suit the selected model; additional circuit materials, cabinetry changes and cookware are excluded.",
+          "range": null,
+          "work": "I’m handling the electrical hookup myself. Delivery and haul-away are budgeted separately.",
+          "id": "induction-range",
+          "workMode": "diy"
+        },
+        {
+          "title": "Run electric to carport",
+          "budget": 850,
+          "optional": 0,
+          "summary": "Add one weather-resistant 120V outlet at the carport.",
+          "notes": "Allow $200 for outdoor conductors, $200 for conduit, fittings, boxes, breaker, outlet and cover, and $100 for overhead supports. A separate $150 permit/inspection allowance is provisional. The $650 base comes to about $823 with buffers, rounded to $850. No paid electrical labor is included. The roughly 50-foot overhead route, clearances, supports and panel capacity still need checking; no trenching or future 240V work is included.",
+          "range": null,
+          "work": "I’m doing the wiring and installation myself.",
+          "id": "carport-electric",
+          "workMode": "diy"
+        },
+        {
+          "title": "Install ceiling light in living room",
+          "budget": 100,
+          "optional": 0,
+          "summary": "Add a flat, round LED light with a Pico control.",
+          "notes": "The $100 reserve covers the fixture, ceiling box, connectors and minor patching. Wire is already counted with the kitchen light; the wall control and Pico are already counted in the Lutron project. Major wall repair is excluded.",
+          "range": "$70–$200",
+          "work": "I’m running the wiring and installing the fixture myself.",
+          "id": "living-room-light",
+          "workMode": "diy"
+        },
+        {
+          "title": "Replace light switches with Lutron",
+          "budget": 1600,
+          "optional": 0,
+          "summary": "Replace about 15 wall controls and add four Pico remotes, using the hub we already have.",
+          "notes": "Base allowances are $1,050 for 15 compatible controls, $100 for four Picos, $40 for mounting adapters, $50 for wallplates and $25 for supplies. Both new ceiling-light controls and the living-room Pico are included. Check switch compatibility with each load; specialty controls and box rewiring are excluded.",
+          "range": "$1,400–$1,900",
+          "work": "I’m installing the switches and Pico controls myself.",
+          "id": "lutron-controls",
+          "workMode": "diy"
+        },
+        {
+          "title": "Add reflectors or lights to driveway",
+          "budget": 200,
+          "optional": 0,
+          "summary": "Low-profile reflectors along both edges of the asphalt part of the driveway.",
+          "notes": "Cover about 200 feet of asphalt with 18 markers at roughly 25-foot spacing. The remaining gravel section is excluded. The $200 reserve includes preparation, adhesive and delivery allowances. Markers need to stay outside mower travel; low profile does not make them safe to mow over. Entrance lights are separate.",
+          "range": "$150–$300",
+          "work": "Surface preparation and marker placement are needed. Paid installation isn’t included.",
+          "id": "driveway-reflectors",
+          "workMode": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Could Have",
+      "id": "could-have",
+      "projects": [
+        {
+          "title": "Replace carpet with tile",
+          "budget": 2700,
+          "optional": 0,
+          "summary": "Replace carpet throughout the house with matching stone-look vinyl tile.",
+          "notes": "The reserve includes $900 for the level shown in the floor plans and a separate $1,800 allowance for the unmeasured level. About 236 square feet on the shown level leads to eight cases after waste. Confirm actual carpet areas, tile match and subfloor condition before ordering. Nursery flooring is counted here. Stairs and major subfloor repairs are excluded.",
+          "range": "$1,800–$4,500",
+          "work": "Removal, preparation and installation are needed. Paid installation needs a separate quote.",
+          "id": "flooring",
+          "workMode": "pending"
+        },
+        {
+          "title": "Move restroom door",
+          "budget": 3000,
+          "optional": 0,
+          "summary": "Move the downstairs bathroom entrance from the kitchen to the hallway.",
+          "notes": "Close the existing kitchen doorway and create the new entrance from the hallway. The sink is on the proposed doorway wall, so a plumber would move it first. I can handle framing, drywall and the door. Base allowances are $1,500 for plumbing, $650 for door and finishing materials, and $150 for fees and disposal. Structural work and slab excavation are excluded.",
+          "range": "$2,000–$5,500",
+          "work": "I can do the framing, drywall and door. A plumber will handle moving the sink.",
+          "id": "bathroom-door",
+          "workMode": "mixed"
+        },
+        {
+          "title": "Remove room under stairwell",
+          "budget": 4000,
+          "optional": 0,
+          "summary": "Open up the enclosed storage area beneath the stairs.",
+          "notes": "The $4,000 allowance includes assessment and construction, rather than assessment alone. It covers support review, permits, demolition, modest framing, carpenter help and finish work. The enclosure’s structural role is unknown; an on-site assessment comes before demolition. Major beams, footings or service relocation could exceed the range.",
+          "range": "$1,500–$8,500",
+          "work": "A professional needs to assess the stair supports and quote the work. The allowance includes carpenter help; additional demolition or finishing labor may cost more.",
+          "id": "stairwell",
+          "workMode": "hired"
+        },
+        {
+          "title": "Add digital locks to all downstairs doors",
+          "budget": 350,
+          "optional": 0,
+          "summary": "Two Tapo DL105 smart locks to match the existing setup.",
+          "notes": "Allow $130 per lock and $15 for small hardware adjustments, before buffers. The budget covers the locks and supplies for compatible existing deadbolt openings. Installation labor and replacement doors are excluded.",
+          "range": "$220–$400",
+          "work": "Lock installation is still to arrange. Locksmith or installer labor would be extra.",
+          "id": "door-locks",
+          "workMode": "pending"
+        },
+        {
+          "title": "Add faint lights to driveway",
+          "budget": 100,
+          "optional": 0,
+          "summary": "About five small solar rock lights near the driveway entrance.",
+          "notes": "Just enough light to find the entrance while keeping the property dark. The $100 reserve includes placement supplies. Test sunlight and visibility with one light first. These are additional to the edge reflectors, and need to stay out of mowing paths.",
+          "range": "$65–$180",
+          "work": "The lights need positioning and testing. Paid installation isn’t included.",
+          "id": "driveway-lights",
+          "workMode": "pending"
+        },
+        {
+          "title": "Baby room",
+          "budget": 2900,
+          "optional": 800,
+          "summary": "Paint and furnish the small bedroom, add a cordless shade, storage and a glider.",
+          "notes": "The $2,900 core reserve covers room preparation, compact furniture, no-closet storage, linens and starter changing supplies. Optional extras add about $800 if all are kept. The budget covers new furniture, paint and assembly supplies, with a dresser that doubles as changing storage. Flooring is counted separately. Stroller, car seat, feeding equipment and ongoing consumables are excluded. Check room and furniture dimensions, anchor furniture and follow product instructions for the sleep setup.",
+          "range": null,
+          "work": "Painting, furniture assembly and anchoring are needed. Paid help isn’t included.",
+          "id": "baby-room",
+          "workMode": "pending"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "shelving-kits",
+      "title": "Metal shelving kits",
+      "projectIds": [
+        "shelving"
+      ],
+      "quantity": 2,
+      "unitPrice": 90,
+      "unit": "kit",
+      "status": "Example selected",
+      "note": "Similar kits are fine. The linked example is five-tier, bolt-free shelving, 72 in. high × 40 in. wide × 18 in. deep. It showed a $77.39 sale price when checked December 11; the plan still allows about $90 each.",
+      "url": "https://www.amazon.com/dp/B0HQ35VPHQ",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "ego-blower",
+      "title": "EGO 765-CFM blower, tool only",
+      "projectIds": [
+        "leaf-blower"
+      ],
+      "quantity": 1,
+      "unitPrice": 279,
+      "unit": "blower",
+      "status": "Check battery fit",
+      "note": "Reuse our battery and charger. LB7650 is the tool-only reference; check our battery matches before buying. This is the earlier budget price, not a new price check.",
+      "url": "https://www.acmetools.com/ego-power-blower-765-cfm-bare-tool-lb7650/692042014758.html",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "tapo-locks",
+      "title": "Tapo DL105 smart locks",
+      "projectIds": [
+        "door-locks"
+      ],
+      "quantity": 2,
+      "unitPrice": 130,
+      "unit": "lock",
+      "status": "Confirm door fit",
+      "note": "Match the existing setup. Two locks are needed; the price is a planning allowance. Check the door openings before ordering.",
+      "url": "https://www.amazon.com/dp/B0FWQ1KYWG",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "solar-rock-lights",
+      "title": "Small solar rock lights",
+      "projectIds": [
+        "driveway-lights"
+      ],
+      "quantity": 5,
+      "unitPrice": 10,
+      "unit": "light",
+      "status": "Try one first",
+      "note": "Just enough light near the entrance. Test one for sunlight and visibility before getting the rest; keep them out of mowing paths.",
+      "url": "https://www.homedepot.com/p/320991160",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "reflective-markers",
+      "title": "Low-profile driveway reflectors",
+      "projectIds": [
+        "driveway-reflectors"
+      ],
+      "quantity": 9,
+      "unitPrice": 11,
+      "unit": "two-pack",
+      "status": "Confirm placement",
+      "note": "18 markers for both edges of the asphalt section. Keep them outside mower travel. Adhesive and preparation are budgeted separately.",
+      "url": "https://firehosedirect.com/products/peel-n-stick-yellow-reflective-road-marker-2-pack",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "kitchen-led",
+      "title": "Kitchen LED ceiling light",
+      "projectIds": [
+        "kitchen-light"
+      ],
+      "quantity": 1,
+      "unitPrice": 60,
+      "unit": "fixture",
+      "status": "Choose first",
+      "note": "Choose the fixture before buying. Boxes, connectors and patching supplies are also needed; the Lutron control and shared wire are listed separately.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "living-led",
+      "title": "Living-room LED ceiling light",
+      "projectIds": [
+        "living-room-light"
+      ],
+      "quantity": 1,
+      "unitPrice": 50,
+      "unit": "fixture",
+      "status": "Choose first",
+      "note": "A flat round, dimmable LED fixture. Boxes and patching supplies are also needed. Its wire, control and Pico are shared with the items below.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "indoor-wire",
+      "title": "Shared indoor wire roll",
+      "projectIds": [
+        "kitchen-light",
+        "living-room-light"
+      ],
+      "quantity": 1,
+      "unitPrice": 179,
+      "unit": "250-ft roll",
+      "status": "Confirm specification",
+      "note": "The allowance uses a 250-ft roll of 12/2 indoor NM-B as a reference. Confirm the cable suits the circuits before buying. Counted once, in the kitchen-light budget; not for the carport.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "lutron-switches",
+      "title": "Lutron switches and dimmers",
+      "projectIds": [
+        "lutron-controls",
+        "kitchen-light",
+        "living-room-light"
+      ],
+      "quantity": 15,
+      "unitPrice": 70,
+      "unit": "control",
+      "status": "Choose load types",
+      "note": "Reuse our Caseta hub. The 15 controls include both new ceiling lights. Each load needs the right switch or dimmer; don’t buy 15 identical units without checking.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "pico-remotes",
+      "title": "Pico remotes and mounts",
+      "projectIds": [
+        "lutron-controls",
+        "living-room-light"
+      ],
+      "quantity": 4,
+      "unitPrice": 35,
+      "unit": "remote + mount",
+      "status": "Confirm models",
+      "note": "About $25 per remote and $10 per mounting adapter. The living-room Pico is already one of these four.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "fridge-package",
+      "title": "Refrigerator with ice maker",
+      "projectIds": [
+        "refrigerator"
+      ],
+      "quantity": 1,
+      "unitPrice": 1500,
+      "unit": "appliance",
+      "status": "Measure first",
+      "note": "Choose a model that adds capacity and fits the opening, door swing and delivery route. Delivery, haul-away and the water hookup are separate work allowances.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "induction-range",
+      "title": "Combined induction range",
+      "projectIds": [
+        "induction-range"
+      ],
+      "quantity": 1,
+      "unitPrice": 1250,
+      "unit": "appliance",
+      "status": "Measure first",
+      "note": "One range with the oven and induction cooktop together. Confirm the opening and existing circuit before choosing a model. A $50 cord is also budgeted.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "island-cabinets",
+      "title": "Upper cabinets over the island",
+      "projectIds": [
+        "kitchen-cabinets"
+      ],
+      "quantity": 3,
+      "unitPrice": 219,
+      "unit": "cabinet",
+      "status": "Choose with carpenter",
+      "note": "Three stock boxes are a pricing example within the roughly eight-foot run, not a final selection. The carpenter needs to confirm the cabinet boxes, supports and finishing before purchase.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "sink-connector",
+      "title": "Kitchen sink supply connector",
+      "projectIds": [
+        "kitchen-sink"
+      ],
+      "quantity": 1,
+      "unitPrice": 25,
+      "unit": "connector / hose",
+      "status": "Let plumber choose",
+      "note": "Have the plumber identify the correct fitting for the leaking cold-water supply.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "replacement-door",
+      "title": "Ian’s replacement door",
+      "projectIds": [
+        "ians-door"
+      ],
+      "quantity": 1,
+      "unitPrice": null,
+      "unit": "door",
+      "status": "Measure first",
+      "note": "Choose the size, swing, hardware and trim first. The $300 base allowance combines purchase and installation; there isn’t a separate door-only price yet.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "carport-materials",
+      "title": "Carport wiring and outlet materials",
+      "projectIds": [
+        "carport-electric"
+      ],
+      "quantity": 1,
+      "unitPrice": 500,
+      "unit": "materials bundle",
+      "status": "Confirm specification",
+      "note": "Allow $200 for conductors, $200 for conduit, boxes, fittings, breaker and outlet, and $100 for supports. Check the route and required components before shopping. Indoor wire above is not allocated here.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "vinyl-flooring",
+      "title": "Matching vinyl tile and prep supplies",
+      "projectIds": [
+        "flooring",
+        "baby-room"
+      ],
+      "quantity": null,
+      "unitPrice": null,
+      "unit": "cases",
+      "status": "Measure and match first",
+      "note": "Eight cases cover only the measured level, at the earlier $51.08-per-case reference. The other level still needs measuring. Nursery flooring is included here, not bought twice.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "bathroom-materials",
+      "title": "Doorway framing and finishing supplies",
+      "projectIds": [
+        "bathroom-door"
+      ],
+      "quantity": 1,
+      "unitPrice": 650,
+      "unit": "materials bundle",
+      "status": "Confirm layout",
+      "note": "Door, framing, drywall and finishing materials for closing the kitchen opening and adding the hallway entrance. Plumbing parts are for the plumber to specify.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "stairwell-materials",
+      "title": "Stairwell supports and finishing supplies",
+      "projectIds": [
+        "stairwell"
+      ],
+      "quantity": null,
+      "unitPrice": null,
+      "unit": "",
+      "status": "Assessment first",
+      "note": "The enclosure’s structural role is unknown. The current allowance includes possible supports and finish materials; the actual shopping list needs an assessment first.",
+      "url": "",
+      "linkLabel": "View example"
+    },
+    {
+      "id": "nursery-items",
+      "title": "Baby-room furniture and supplies",
+      "projectIds": [
+        "baby-room"
+      ],
+      "quantity": null,
+      "unitPrice": null,
+      "unit": "",
+      "status": "Choose sizes first",
+      "note": "Choose compact furniture, a cordless shade, storage and a glider. The room needs measuring before purchases. Optional extras are outside the core budget; flooring is already listed separately.",
+      "url": "",
+      "linkLabel": "View example"
+    }
+  ]
+}

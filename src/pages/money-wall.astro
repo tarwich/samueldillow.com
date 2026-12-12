@@ -1,0 +1,375 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import moneyWall from '../data/money-wall.json';
+
+// This standalone route stays outside the article collection and public lists.
+const money = (amount: number) => new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+}).format(amount);
+const groups = moneyWall.groups.map((group) => ({
+  ...group,
+  total: group.projects.reduce((sum, project) => sum + project.budget, 0),
+}));
+const projects = groups.flatMap((group) => group.projects.map((project) => ({
+  ...project, priority: group.name,
+})));
+const projectById = new Map(projects.map((project) => [project.id, project]));
+// Resolve shared purchases once; every linked project points to the same item.
+const materials = moneyWall.materials.map((item) => ({
+  ...item,
+  projects: item.projectIds.map((id) => {
+    const project = projectById.get(id);
+    if (!project) throw new Error('Unknown Money Wall project: ' + id);
+    return project;
+  }),
+}));
+const materialsFor = (id: string) => materials.filter((item) => item.projectIds.includes(id));
+const total = projects.reduce((sum, project) => sum + project.budget, 0);
+const optional = projects.reduce((sum, project) => sum + project.optional, 0);
+const shoppingGroups = [
+  { title: 'Items with product links', items: materials.filter((item) => item.url) },
+  { title: 'Materials still to choose', items: materials.filter((item) => !item.url) },
+];
+const laborGroups = [
+  { title: 'I’m doing these', modes: ['diy'] },
+  { title: 'Paid help', modes: ['hired', 'mixed'] },
+  { title: 'Still to arrange', modes: ['pending'] },
+].map((group) => ({ ...group, projects: projects.filter((project) => group.modes.includes(project.workMode)) }));
+---
+
+<BaseLayout title="Money Wall | Samuel Dillow" description="Things to buy, work to do, and the home projects they belong to." noindex={true}>
+  <div class="money-wall site-shell">
+    <header class="wall-intro">
+      <h1>Money Wall</h1>
+      <p class="wall-lead">Things we need for the house, and the work that goes with them. If you’d like to help, start with the shopping list or find a project you know something about.</p>
+      <p class="snapshot">Updated {moneyWall.updated}.</p>
+      <nav class="section-nav" aria-label="Money Wall sections">
+        <a href="#materials">Materials &amp; things to buy</a>
+        <a href="#labor">Labor &amp; installation</a>
+        <a href="#project-budgets">Project budgets</a>
+      </nav>
+      <div class="wall-actions">
+        <button type="button" id="print-money-wall">Print / Save as PDF</button>
+        <p>The printable copy includes all materials, work and project notes.</p>
+      </div>
+      <noscript><p>Use your browser’s Print menu to print this page or save a PDF.</p></noscript>
+    </header>
+
+    <section id="materials" class="wall-section" aria-labelledby="materials-title">
+      <header class="section-heading">
+        <h2 id="materials-title">Materials &amp; things to buy</h2>
+        <p>Quantities and rough purchase prices, before tax. Product links are examples; check the size or model notes before ordering. <a href="mailto:samuel@samueldillow.com?subject=Money%20Wall%20purchase">Let me know what you’re getting</a> so we don’t double up.</p>
+      </header>
+      {shoppingGroups.map((group) => (
+        <div class="shopping-group">
+          <h3>{group.title}</h3>
+          <div class="shopping-list">
+            {group.items.map((item) => (
+              <article id={'buy-' + item.id} class="material-item" aria-labelledby={'buy-title-' + item.id}>
+                <div class="item-heading">
+                  <h4 id={'buy-title-' + item.id}>{item.title}</h4>
+                  <div class="purchase-price">
+                    <strong>{item.unitPrice === null ? 'Price to confirm' : 'About ' + money(item.unitPrice) + ' / ' + item.unit}</strong>
+                    <span>{item.quantity === null ? 'Quantity to confirm' : 'Need ' + item.quantity + (item.quantity === 1 ? ' ' + item.unit : ' ' + item.unit + 's')}</span>
+                  </div>
+                </div>
+                <div class="item-actions">
+                  <span class="selection-status">{item.status}</span>
+                  {item.url && <a class="product-link" href={item.url}>{item.linkLabel}<span class="sr-only"> for {item.title}</span></a>}
+                </div>
+                <p class="project-links">For: {item.projects.map((project) => <a href={'#project-' + project.id}>{project.title}</a>)}</p>
+                <details class="material-details">
+                  <summary>What to check</summary>
+                  <div class="material-notes"><p>{item.note}</p></div>
+                </details>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p class="section-note">Shopping prices are already part of the project allowances below. Shared items appear once here, even when they serve more than one project.</p>
+    </section>
+
+    <section id="labor" class="wall-section" aria-labelledby="labor-title">
+      <header class="section-heading">
+        <h2 id="labor-title">Labor &amp; installation</h2>
+        <p>The work that goes with the materials. I’m doing the current electrical work myself. Paid help and work we haven’t assigned yet are listed separately.</p>
+      </header>
+      {laborGroups.map((group) => (
+        <div class="labor-group">
+          <h3>{group.title}</h3>
+          {group.projects.map((project) => (
+            <article id={'work-' + project.id} class="labor-item">
+              <h4><a href={'#project-' + project.id}>{project.title}</a></h4>
+              <p class="project-work">{project.work}</p>
+              <p class="related-links">Materials: {materialsFor(project.id).map((item) => <a href={'#buy-' + item.id}>{item.title}</a>)}</p>
+            </article>
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <section id="project-budgets" class="wall-section" aria-labelledby="project-budgets-title">
+      <header class="section-heading">
+        <h2 id="project-budgets-title">Project budgets</h2>
+        <p>The full plan, ordered by priority. Open a project for its scope, allowance and links to the materials and work above.</p>
+      </header>
+      <div class="budget-overview" aria-label="Budget overview">
+        <div class="budget-total">
+          <h3>Working budget</h3>
+          <p><strong>{money(total)}</strong> <span>across {projects.length} projects</span></p>
+        </div>
+        <p>Planning allowances in USD, with tax/fee cushions and contingency included. Some labor still needs quotes. The baby room has another {money(optional)} in optional extras, excluded from the totals. Materials and labor above are included here, not added again.</p>
+      </div>
+      {groups.map((group) => (
+        <section class="priority-group" aria-labelledby={group.id + '-title'}>
+          <header class="group-heading">
+            <h3 id={group.id + '-title'}>{group.name}</h3>
+            <p>{group.projects.length} projects <strong>{money(group.total)}</strong></p>
+          </header>
+          {group.projects.map((project) => (
+            <article class="project" id={'project-' + project.id}>
+              <details class="project-details">
+                <summary>
+                  <span class="project-title">{project.title}</span>
+                  <span class="project-budget">{money(project.budget)}{project.optional > 0 && <small>+ {money(project.optional)} optional</small>}</span>
+                </summary>
+                <div class="project-notes">
+                  <p class="project-summary">{project.summary}</p>
+                  {project.range && <p class="estimate-range">Estimated range: {project.range}</p>}
+                  <p>{project.notes}</p>
+                  <p class="related-links">Materials: {materialsFor(project.id).map((item) => <a href={'#buy-' + item.id}>{item.title}</a>)}</p>
+                  {project.workMode !== 'none' && <p><a href={'#work-' + project.id}>Labor &amp; installation for this project</a></p>}
+                </div>
+              </details>
+            </article>
+          ))}
+        </section>
+      ))}
+    </section>
+
+    <footer class="wall-footer">
+      <p>Have a better idea, a tool we could borrow or a recommendation for someone who does good work? <a href="mailto:samuel@samueldillow.com?subject=Money%20Wall">Send me a note.</a></p>
+      <p>This page is shared by link. Plans and prices may change as we get quotes and decide what to tackle next.</p>
+      <p class="print-address">samueldillow.com/money-wall/ · {moneyWall.updated}</p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-money-wall')?.addEventListener('click', () => window.print());
+
+  // Fragment links open collapsed project notes, including direct shared URLs.
+  function revealProject(id = location.hash.slice(1)) {
+    const target = document.getElementById(id);
+    if (!target?.classList.contains('project')) return;
+    const details = target.querySelector('details');
+    if (details) details.open = true;
+  }
+  window.addEventListener('hashchange', () => revealProject());
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#project-"]') : null;
+    if (link) revealProject(link.getAttribute('href')!.slice(1));
+  });
+  revealProject();
+
+  // Print all notes, then restore the reader’s expanded/collapsed choices.
+  let closedDetails: HTMLDetailsElement[] = [];
+  window.addEventListener('beforeprint', () => {
+    closedDetails = Array.from(document.querySelectorAll<HTMLDetailsElement>('.money-wall details:not([open])'));
+    closedDetails.forEach((detail) => { detail.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedDetails.forEach((detail) => { detail.open = false; });
+    closedDetails = [];
+  });
+</script>
+
+<style>
+  @media print {
+    :global(html), :global(body) { min-height: 0; background: white; }
+  }
+
+  .money-wall {
+    max-width: 1040px;
+    padding-block: 52px 64px;
+    --wall-blue: #526878;
+    --wall-green: #657466;
+    --wall-line: #c7baa5;
+
+    :is(a, button, summary):focus-visible { outline: 3px solid var(--wall-blue); outline-offset: 4px; }
+    a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    :is(.wall-section, .material-item, .labor-item, .project) { scroll-margin-top: 24px; }
+    :is(.material-item, .labor-item, .project):target { outline: 2px solid var(--wall-blue); outline-offset: 6px; }
+    p { max-width: 75ch; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    h1, h2, h3, h4 { color: var(--ink); }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(3.4rem, 8vw, 5.5rem); font-weight: 500; line-height: 1; }
+    .wall-intro { max-width: 800px; }
+    .wall-lead { margin-block: 22px 16px; font-size: 1.2rem; }
+    .snapshot { color: var(--muted); font-size: 0.9rem; }
+    .section-nav { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-block: 26px; }
+    .wall-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      p { max-width: 320px; margin: 0; font-size: 0.9rem; color: var(--muted); }
+      button {
+        flex-shrink: 0;
+        padding: 12px 18px;
+        border: 1px solid var(--wall-blue);
+        border-radius: 4px;
+        background: var(--wall-blue);
+        color: white;
+        font: inherit;
+        cursor: pointer;
+        &:hover { background: var(--ink); }
+      }
+    }
+    .wall-section { margin-top: 56px; }
+    .section-heading {
+      display: block;
+      border-bottom: 2px solid var(--wall-line);
+      padding-bottom: 18px;
+      h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.15rem, 5vw, 2.9rem); font-weight: 500; line-height: 1.1; }
+      p { margin: 14px 0 0; color: #514b42; }
+    }
+    .shopping-group, .labor-group {
+      margin-top: 28px;
+      > h3 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--wall-line); font-size: 1.05rem; color: var(--wall-blue); }
+    }
+    .material-item {
+      padding-block: 20px;
+      border-bottom: 1px solid var(--line);
+      h4 { margin: 0; font-size: 1.1rem; line-height: 1.4; }
+      .item-heading { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
+      .purchase-price {
+        flex-shrink: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        strong { display: block; font-weight: 500; }
+        span { display: block; color: var(--muted); font-size: 0.85rem; }
+      }
+      .item-actions { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 10px; }
+      .selection-status { font-size: 0.85rem; color: #445147; border-left: 3px solid var(--wall-green); padding-left: 8px; }
+      .product-link { font-size: 0.9rem; font-weight: 600; }
+      .project-links { margin: 10px 0; font-size: 0.85rem; color: #514b42; }
+      summary { width: fit-content; font-size: 0.85rem; cursor: pointer; color: var(--wall-blue); }
+      .material-notes { font-size: 0.9rem; color: #514b42; }
+      .material-notes p { margin-bottom: 0; }
+    }
+    .project-links, .related-links {
+      a { display: inline-block; margin-right: 14px; }
+    }
+    .section-note { margin-top: 24px; font-size: 0.9rem; color: var(--muted); }
+    .labor-item {
+      border-bottom: 1px solid var(--line);
+      padding-block: 18px;
+      h4 { margin: 0; font-size: 1.05rem; }
+      p { margin: 8px 0 0; font-size: 0.95rem; color: #514b42; }
+      .related-links { font-size: 0.85rem; }
+    }
+    .budget-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-block: 26px;
+      padding: 24px;
+      border-left: 4px solid var(--wall-green);
+      background: var(--paper);
+      h3 { margin: 0; font-size: 1rem; font-weight: 500; }
+      p { margin: 8px 0 0; }
+      > p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    }
+    .budget-total {
+      strong { font-size: 2.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+      span { display: block; font-size: 0.9rem; color: var(--muted); }
+    }
+    .priority-group { margin-top: 30px; }
+    .group-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      border-bottom: 1px solid var(--wall-line);
+      padding-bottom: 10px;
+      h3 { margin: 0; font-family: var(--serif); font-size: 2rem; font-weight: 500; }
+      p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+      strong { margin-left: 12px; color: var(--ink); }
+    }
+    .project {
+      border-bottom: 1px solid var(--line);
+      padding-block: 16px;
+      summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        cursor: pointer;
+        &::before { content: '+'; color: var(--wall-blue); font-weight: 600; }
+        &::marker { content: ''; }
+        &::-webkit-details-marker { display: none; }
+      }
+      details[open] > summary::before { content: '−'; }
+      .project-title { flex: 1; font-weight: 600; }
+      .project-budget { flex-shrink: 0; text-align: right; font-variant-numeric: tabular-nums; }
+      .project-budget small { display: block; font-size: 0.8rem; color: var(--muted); }
+      .project-notes { font-size: 0.95rem; color: #514b42; }
+      .project-summary { color: var(--ink); }
+      .estimate-range { font-weight: 600; }
+      .related-links { font-size: 0.85rem; }
+    }
+    .wall-footer { margin-top: 42px; p + p { color: var(--muted); font-size: 0.9rem; } }
+    .print-address { display: none; }
+
+    @media (max-width: 640px) {
+      padding-top: 32px;
+      .wall-actions { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .material-item .item-heading { flex-direction: column; gap: 8px; }
+      .material-item .purchase-price { text-align: left; }
+      .section-nav { gap: 10px 18px; }
+      .budget-overview { grid-template-columns: 1fr; gap: 16px; }
+      .group-heading { flex-direction: column; gap: 4px; }
+      .project summary { gap: 10px; }
+    }
+
+    @media print {
+      max-width: none;
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.35;
+      :target { outline: none; }
+      .wall-intro { max-width: none; }
+      h1 { font-size: 30pt; }
+      .wall-lead { margin-block: 8px; font-size: 10pt; }
+      .snapshot { font-size: 9pt; }
+      .section-nav, .wall-actions, noscript { display: none; }
+      .wall-section { margin-top: 22px; }
+      .section-heading { break-after: avoid; padding-bottom: 8px; h2 { font-size: 22pt; } p { margin-top: 8px; font-size: 9pt; } }
+      .shopping-group, .labor-group { margin-top: 18px; > h3 { break-after: avoid; font-size: 12pt; padding-bottom: 6px; } }
+      .material-item, .labor-item, .project { break-inside: avoid; padding-block: 9px; }
+      .material-item h4, .labor-item h4 { font-size: 10pt; }
+      .material-item .item-heading { flex-direction: row; }
+      .material-item .purchase-price { text-align: right; strong { font-size: 10pt; } span { font-size: 8pt; } }
+      .material-item .item-actions { margin-top: 5px; }
+      .material-item .selection-status, .material-item .product-link, .material-item .project-links { font-size: 8pt; }
+      .material-item .project-links { margin-block: 5px; }
+      .material-item .material-notes, .labor-item p, .labor-item .related-links { font-size: 8pt; }
+      .material-item .material-notes p { margin-top: 5px; }
+      .material-details > summary { display: none; }
+      details::details-content { content-visibility: visible; }
+      .material-notes, .project-notes { display: block; }
+      .product-link::after { content: ' (' attr(href) ')'; font-size: 7pt; font-weight: 400; overflow-wrap: anywhere; }
+      .budget-overview { margin-block: 16px; padding: 12px; border: 1px solid #aaa; background: white; > p { font-size: 8pt; } }
+      .budget-total strong { font-size: 22pt; }
+      .budget-total span { font-size: 8pt; }
+      .priority-group { margin-top: 18px; }
+      .group-heading { break-after: avoid; flex-direction: row; h3 { font-size: 16pt; } p { font-size: 9pt; } }
+      .project summary { cursor: default; font-size: 10pt; &::before { display: none; } }
+      .project .project-notes { font-size: 8pt; p { margin-block: 6px; } }
+      .project .related-links { font-size: 8pt; }
+      .wall-footer { break-inside: avoid; margin-top: 16px; font-size: 9pt; p + p { font-size: 8pt; } }
+      .print-address { display: block; }
+    }
+  }
+</style>

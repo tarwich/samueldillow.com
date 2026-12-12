@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="404 · Page not found | Samuel Dillow"
+  description="I got as far as the title."
+  noindex
+>
+  <section class="site-shell missing-page">
+    <div class="identity-line">// 404 · Page not found</div>
+    <h1>I got as far as the title.</h1>
+    <p class="lead">
+      <span id="opening">I was thinking of writing about</span> <strong id="topic">this</strong>, but <span id="excuse">I just never came up with enough inspiration.</span>
+    </p>
+    <div class="actions">
+      <a class="button button--sage" href="/writing/">Things I actually wrote →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function pick(options: string[]) {
+    return options[Math.floor(Math.random() * options.length)];
+  }
+
+  // Every missing URL shares the same static 404.html.
+  const slug = location.pathname.split("/").filter(Boolean).pop() ?? "";
+  let topic = slug;
+  try {
+    topic = decodeURIComponent(slug);
+  } catch {
+    // A malformed escape can still be displayed as written.
+  }
+  topic = topic.replace(/[-_\s]+/g, " ").trim();
+
+  const headlines = [
+    "I got as far as the title.",
+    "It's on my list.",
+    "Apparently, there's demand for this.",
+    "You beat me to it.",
+    "I was hoping nobody would notice.",
+    "In my defense, writing is hard.",
+    "I see you've been reading my drafts.",
+    "Well, there's an idea.",
+  ];
+  const openings = [
+    "I was thinking of writing about",
+    "I was planning to write about",
+    "I was going to write about",
+  ];
+
+  const place = pick(["northern Wisconsin", "Vermont", "Little Rock", "rural Ohio"]);
+  const item = pick(["a canoe", "a riding lawn mower", "a church organ", "a parade float"]);
+  const animal = pick(["a horse", "a pelican", "a goat", "an alpaca"]);
+  const day = pick(["Tuesday", "Thursday", "Easter Sunday", "the first of the month"]);
+  const excuses = [
+    `I was called away to identify ${animal} I had previously denied knowing.`,
+    `I've been advised by my attorney to remain perfectly still until ${day}.`,
+    `I'm in ${place} trying to return ${item} to a man who insists he's never owned one.`,
+    `I'm in a custody dispute over ${item}.`,
+    `I've been mistakenly elected treasurer of a small Baptist church in ${place}.`,
+    `I'm helping a neighbor establish an alibi for ${day}.`,
+    "I'm attending the funeral of a man who has since recovered.",
+    "I'm halfway through a revolving door and have lost my nerve.",
+    "I'm still observing a moment of silence that nobody has formally concluded.",
+    "I've been asked to stop describing the incident as an accident.",
+    "I'm trying to convince the people at the aquarium that I came in with this many penguins.",
+    "I'm undergoing a voluntary procedure that has recently become mandatory.",
+  ];
+
+  document.querySelector(".missing-page h1")!.textContent = pick(headlines);
+  document.getElementById("opening")!.textContent = pick(openings);
+  document.getElementById("topic")!.textContent = topic || "this";
+  document.getElementById("excuse")!.textContent = pick(excuses);
+</script>
+
+<style>
+  .missing-page {
+    padding-block: clamp(4rem, 14vh, 10rem);
+    border-bottom: 1px solid var(--line-strong);
+
+    h1 {
+      margin: 0;
+      max-width: 20ch;
+      font: 500 clamp(3rem, 7vw, 6.5rem) / 0.98 var(--serif);
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin-top: 1.5rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+
+      strong {
+        color: var(--rust);
+        font-weight: 500;
+      }
+    }
+  }
+</style>

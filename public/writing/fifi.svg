@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <title>Fifi asleep in the recliner</title>
+  <path fill="#174949" d="M0 0h1200v675H0z"/>
+  <circle cx="600" cy="339" r="313" fill="#23605b"/>
+  <ellipse cx="600" cy="601" rx="348" ry="24" fill="#103838"/>
+  <g stroke="#392f32" stroke-width="9" stroke-linejoin="round">
+    <path fill="#995334" d="M350 512h500l-20 88h-36l-12-47H418l-12 47h-36z"/>
+    <rect x="348" y="74" width="504" height="440" rx="103" fill="#e69932"/>
+    <rect x="372" y="86" width="456" height="325" rx="88" fill="#ffcf60"/>
+    <path fill="#ec9d32" d="M380 548q-51 0-53-65l-6-84a63 63 0 1 1 95-9v103h368V390a63 63 0 1 1 95 9l-6 84q-2 65-53 65z"/>
+    <rect x="409" y="383" width="382" height="147" rx="37" fill="#df832b"/>
+    <rect x="407" y="373" width="386" height="82" rx="36" fill="#ffcf60"/>
+  </g>
+  <ellipse cx="600" cy="389" rx="155" ry="16" fill="#eaa038"/>
+  <g fill="none" stroke="#433135" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-dasharray="10 14" d="M493 353q-25-24-18-64l-3-59 48 27q23-5 44 2l42-31 2 29c127-45 191 125 53 128H525q-67 0-32-32Z"/>
+    <path stroke-dasharray="10 14" d="M607 260q16 87-62 94h-52m211-34q-8 34-94 32-40 0-29 30"/>
+    <path d="M497 300q9 10 19 0m41 0q9 10 19 0m-45 14h10l-5 5z"/>
+  </g>
+</svg>
